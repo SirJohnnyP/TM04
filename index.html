@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutorial Interativo Completo — Adobe Lightroom Classic &amp; Photoshop (Aula 1)</title>
+  <style>
+    :root {
+      --bg-main: #16161a;
+      --bg-panel: #202026;
+      --bg-card: #282830;
+      --bg-hover: #32323c;
+      --border: #3a3a46;
+      --text-main: #f3f4f6;
+      --text-muted: #a1a1aa;
+      --text-strong: #ffffff;
+      --accent: #31a8ff;
+      --accent-dark: #001e36;
+      --accent-btn: #2563eb;
+      --ps-accent: #60a5fa;
+      --success: #22c55e;
+      --code-bg: #141418;
+      --code-text: #93c5fd;
+      --viewer-bg: #121216;
+      --stage-bg: #0f0f12;
+      --stage-img-border: #2d2d36;
+      --scroll-track: transparent;
+      --scroll-thumb: rgba(161, 161, 170, 0.28);
+      --scroll-thumb-hover: rgba(49, 168, 255, 0.65);
+      --radius: 10px;
+    }
+
+    :root[data-theme="light"] {
+      --bg-main: #f4f6f9;
+      --bg-panel: #ffffff;
+      --bg-card: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-strong: #0f172a;
+      --accent: #0284c7;
+      --accent-dark: #e0f2fe;
+      --accent-btn: #2563eb;
+      --ps-accent: #1d4ed8;
+      --success: #16a34a;
+      --code-bg: #e2e8f0;
+      --code-text: #0369a1;
+      --viewer-bg: #f8fafc;
+      --stage-bg: #e2e8f0;
+      --stage-img-border: #cbd5e1;
+      --scroll-track: transparent;
+      --scroll-thumb: rgba(100, 116, 139, 0.32);
+      --scroll-thumb-hover: rgba(2, 132, 199, 0.68);
+    }
+
+    /* Custom Scrollbar — elegante, discreta e 100% utilizável */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      transition: background 0.2s ease;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+      border: 1px solid transparent;
+      background-clip: padding-box;
+    }
+    aside {
+      scrollbar-gutter: stable;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    aside {
+      width: 280px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lr-badge {
+      background: var(--accent-dark);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      font-weight: 800;
+      font-size: 1.05rem;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 { font-size: 0.98rem; line-height: 1.25; }
+    .brand span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Language Toggle Box */
+    .lang-box {
+      background: var(--bg-card);
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .lang-box-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      display: block;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-main);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+
+    .lang-toggle button.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .lang-toggle button:not(.active):hover {
+      color: var(--text-main);
+      background: var(--bg-hover);
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-box input:focus { border-color: var(--accent); }
+
+    .progress-box {
+      background: var(--bg-card);
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-main);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    nav ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+    nav a {
+      display: block;
+      padding: 9px 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav a:hover, nav a.active {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .reset-btn {
+      margin-top: auto;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .reset-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      padding: 28px 36px 80px;
+      max-width: 980px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 { font-size: 1.24rem; color: var(--text-strong); }
+
+    .timestamp {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      background: rgba(49, 168, 255, 0.14);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(49, 168, 255, 0.35);
+    }
+
+    code {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: var(--code-text);
+    }
+
+    /* Checklist */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 14px 0; }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-card);
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .checklist li:hover { border-color: var(--border); }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist label { cursor: pointer; font-size: 0.93rem; }
+    .checklist input:checked + label { color: var(--text-muted); text-decoration: line-through; }
+
+    /* Interactive Tabs */
+    .tabs { display: flex; gap: 8px; margin: 14px 0 10px; flex-wrap: wrap; }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text-main); border-color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent-btn);
+      border-color: var(--accent-btn);
+      color: #fff;
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      font-size: 0.91rem;
+    }
+
+    .tab-panel.active { display: block; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .compare-col {
+      background: var(--bg-panel);
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .compare-col h4 { color: var(--accent); margin-bottom: 6px; font-size: 0.93rem; }
+
+    /* 7 Modules Explorer */
+    .module-pills { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0 10px; }
+
+    .module-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      transition: all 0.15s;
+    }
+
+    .module-pill:hover { border-color: var(--accent); }
+    .module-pill.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .module-detail {
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent);
+      padding: 11px 15px;
+      border-radius: 6px;
+      font-size: 0.91rem;
+    }
+
+    /* Visual Menu Viewer */
+    .viewer-box {
+      margin-top: 18px;
+      background: var(--viewer-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .viewer-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .view-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .view-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .view-btn:hover { color: var(--text-main); border-color: var(--accent); }
+    .view-btn.active {
+      background: rgba(49, 168, 255, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .inline-lang-toggle {
+      display: inline-flex;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .inline-lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .inline-lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .viewer-stage {
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--stage-bg);
+      min-height: 220px;
+    }
+
+    .viewer-stage img {
+      max-width: 100%;
+      max-height: 430px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--stage-img-border);
+      cursor: zoom-in;
+      display: block;
+      transition: border-color 0.15s ease;
+    }
+
+    .viewer-stage img:hover { border-color: var(--accent); }
+
+    .viewer-caption {
+      padding: 10px 14px;
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-expand {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+    }
+
+    .btn-expand:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Interactive Zoom Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 12, 0.94);
+      display: none;
+      flex-direction: column;
+      z-index: 9999;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      background: #18181f;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .lb-title { font-size: 0.88rem; color: var(--text-main); }
+
+    .lb-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    .lb-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .lb-btn:hover, .lb-btn.active { border-color: var(--accent); color: var(--accent); }
+    .lb-close { background: #7f1d1d; border-color: #991b1b; color: #fff; }
+    .lb-close:hover { background: #991b1b; color: #fff; border-color: #ef4444; }
+
+    .lb-viewport {
+      flex: 1;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      cursor: grab;
+      user-select: none;
+      position: relative;
+    }
+
+    .lb-viewport.dragging { cursor: grabbing; }
+
+    .lb-viewport img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 6px;
+      transform-origin: center center;
+      transition: transform 0.12s ease-out;
+      pointer-events: none;
+    }
+
+    .hidden-by-search { display: none !important; }
+
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    @media (max-width: 820px) {
+      body { flex-direction: column; }
+      aside { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); }
+      main { padding: 18px 14px 60px; }
+      .section-card { padding: 18px; }
+    }
+
+    .badge-stack { display: flex; gap: 5px; flex-shrink: 0; }
+    .ps-badge {
+      background: #001e36;
+      color: #60a5fa;
+      border: 2px solid #60a5fa;
+      font-weight: 800;
+      font-size: 0.92rem;
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+    }
+    .lr-badge {
+      width: 36px;
+      height: 36px;
+      font-size: 0.88rem;
+    }
+    .nav-group-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 10px 0 4px 6px;
+    }
+    .nav-group-title.ps { color: #60a5fa; }
+    .nav-group-title.tasks { color: var(--success); }
+    nav a { padding: 7px 10px; font-size: 0.83rem; }
+
+    .timestamp.ps {
+      background: rgba(96, 165, 250, 0.14);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.35);
+    }
+    .timestamp.tasks {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .callout {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .callout.warn { border-left-color: #fbbf24; }
+    .callout.danger { border-left-color: #f87171; }
+    .callout.success { border-left-color: var(--success); }
+    .callout strong.c-title { display: block; margin-bottom: 4px; color: var(--text-strong); }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8em;
+      font-weight: 700;
+      background: var(--code-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-bottom-width: 2px;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .dot-blue { background: #31a8ff; }
+    .dot-yellow { background: #fbbf24; }
+    .dot-red { background: #f87171; }
+    .dot-green { background: #22c55e; }
+
+    .tag-chip {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+      background: rgba(49, 168, 255, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(49, 168, 255, 0.35);
+    }
+    .tag-chip.green { background: rgba(34,197,94,0.14); color: #86efac; border-color: rgba(34,197,94,0.35); }
+    .tag-chip.amber { background: rgba(251,191,36,0.14); color: #fde68a; border-color: rgba(251,191,36,0.35); }
+    .tag-chip.red { background: rgba(248,113,113,0.14); color: #fecaca; border-color: rgba(248,113,113,0.35); }
+
+    .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-card); color: var(--text-muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:hover { background: var(--bg-card); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    @media print {
+      aside, .viewer-toolbar, .btn-expand, .lightbox { display: none !important; }
+      body { display: block; background: #fff; color: #000; }
+      main { max-width: 100%; padding: 0; }
+      .section-card { background: #fff; border: 1px solid #ccc; break-inside: avoid; }
+      .checklist li, .callout, .tab-panel { background: #f9fafb; color: #111; }
+    }
+
+
+    /* Controls row for Language + Theme */
+    .controls-stack { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Clickable Category Links in Sidebar */
+    .nav-cat-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      margin: 10px 0 3px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: var(--accent);
+      background: rgba(49, 168, 255, 0.08);
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .nav-cat-link:first-of-type { margin-top: 2px; }
+    .nav-cat-link::after {
+      content: "›";
+      font-size: 0.95rem;
+      line-height: 1;
+      opacity: 0.7;
+    }
+    .nav-cat-link:hover, .nav-cat-link.active {
+      background: rgba(49, 168, 255, 0.16);
+      border-color: rgba(49, 168, 255, 0.4);
+      color: var(--accent);
+    }
+    .nav-cat-link.ps {
+      color: var(--ps-accent);
+      background: rgba(96, 165, 250, 0.08);
+    }
+    .nav-cat-link.ps:hover, .nav-cat-link.ps.active {
+      background: rgba(96, 165, 250, 0.18);
+      border-color: rgba(96, 165, 250, 0.42);
+      color: var(--ps-accent);
+    }
+    .nav-cat-link.tasks {
+      color: var(--success);
+      background: rgba(34, 197, 94, 0.08);
+    }
+    .nav-cat-link.tasks:hover, .nav-cat-link.tasks.active {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.42);
+      color: var(--success);
+    }
+    nav ul { padding-left: 6px; border-left: 1px solid var(--border); margin-left: 8px; }
+
+    /* Light Mode Contrast Refinements */
+    :root[data-theme="light"] .lang-toggle button.active,
+    :root[data-theme="light"] .inline-lang-btn.active,
+    :root[data-theme="light"] .module-pill.active {
+      color: #ffffff;
+    }
+    :root[data-theme="light"] .timestamp.ps {
+      background: rgba(29, 78, 216, 0.1);
+      color: #1d4ed8;
+      border-color: rgba(29, 78, 216, 0.3);
+    }
+    :root[data-theme="light"] .timestamp.tasks {
+      background: rgba(22, 163, 74, 0.1);
+      color: #15803d;
+      border-color: rgba(22, 163, 74, 0.3);
+    }
+    :root[data-theme="light"] .tag-chip {
+      background: rgba(2, 132, 199, 0.1);
+      color: #0369a1;
+      border-color: rgba(2, 132, 199, 0.3);
+    }
+    :root[data-theme="light"] .tag-chip.green {
+      background: rgba(22, 163, 74, 0.1);
+      color: #15803d;
+      border-color: rgba(22, 163, 74, 0.3);
+    }
+    :root[data-theme="light"] .tag-chip.amber {
+      background: rgba(217, 119, 6, 0.12);
+      color: #b45309;
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+    :root[data-theme="light"] .tag-chip.red {
+      background: rgba(220, 38, 38, 0.1);
+      color: #b91c1c;
+      border-color: rgba(220, 38, 38, 0.3);
+    }
+    :root[data-theme="light"] .lr-badge {
+      background: #001e36;
+      color: #31a8ff;
+      border-color: #31a8ff;
+    }
+    :root[data-theme="light"] .ps-badge {
+      background: #001e36;
+      color: #60a5fa;
+      border-color: #60a5fa;
+    }
+
+
+    /* Adaptação específica para Iframe do Google Sites */
+    body.gsites-embed {
+      min-height: 100%;
+    }
+    .mobile-menu-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .menu-toggle-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .menu-toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 960px) {
+      body { flex-direction: column; }
+      .mobile-menu-bar { display: flex; }
+      aside {
+        width: 100%;
+        height: auto;
+        max-height: 75vh;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        display: none;
+      }
+      aside.open { display: flex; }
+      main { padding: 18px 16px 50px; }
+    }
+
+  </style>
+</head>
+<body class="gsites-embed">
+  <div class="mobile-menu-bar">
+    <strong style="font-size:0.9rem; color:var(--text-strong);">LrC &amp; Ps — Aula 1 (TM 04)</strong>
+    <button type="button" class="menu-toggle-btn" id="toggleMenuBtn">☰ Menu &amp; Filtros</button>
+  </div>
+
+
+  <aside>
+    <div class="brand">
+      <div class="badge-stack">
+        <div class="lr-badge">LrC</div>
+        <div class="ps-badge">Ps</div>
+      </div>
+      <div>
+        <h1>Lightroom &amp; Photoshop</h1>
+        <span>Aula 1 Completa (Pts. 1, 2 &amp; 3)</span>
+      </div>
+    </div>
+
+    <div class="controls-stack">
+      <div class="lang-box">
+        <span class="lang-box-label">Idioma das Imagens</span>
+        <div class="lang-toggle" role="group" aria-label="Alternar idioma das imagens">
+          <button type="button" class="global-lang-btn active" data-lang="pt">PT-PT</button>
+          <button type="button" class="global-lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <div class="lang-box">
+        <span class="lang-box-label">Tema da Interface</span>
+        <div class="lang-toggle" role="group" aria-label="Alternar modo escuro ou claro">
+          <button type="button" class="theme-btn active" data-theme="dark">🌙 Escuro</button>
+          <button type="button" class="theme-btn" data-theme="light">☀️ Claro</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Pesquisar (ex: RAW, Warp, Screen, Ponto de Fuga)..." />
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-header">
+        <span>Progresso do Tutorial</span>
+        <strong id="progressText">0%</strong>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+
+    <nav>
+      <a href="#sec-1" class="nav-cat-link" data-sections="sec-1,sec-2,sec-3,sec-4,sec-5">Parte 1 — Lightroom (Gestão)</a>
+      <ul>
+        <li><a href="#sec-1">1. Fundamentos RAW &amp; Software</a></li>
+        <li><a href="#sec-2">2. Catálogos &amp; 7 Módulos</a></li>
+        <li><a href="#sec-3">3. Importação &amp; Coleções</a></li>
+        <li><a href="#sec-4">4. Histograma, Tags &amp; Metadados</a></li>
+        <li><a href="#sec-5">5. Módulos de Saída (Pt. 1 &amp; 2)</a></li>
+      </ul>
+      <a href="#sec-6" class="nav-cat-link" data-sections="sec-6,sec-7">Parte 2 — Lightroom (Revelação)</a>
+      <ul>
+        <li><a href="#sec-6">6. Revelação, Cor &amp; Máscaras</a></li>
+        <li><a href="#sec-7">7. Ponte Photoshop &amp; Exportação</a></li>
+      </ul>
+      <a href="#sec-8" class="nav-cat-link ps" data-sections="sec-8,sec-9,sec-10">Parte 3 — Photoshop (Montagem)</a>
+      <ul>
+        <li><a href="#sec-8">8. Projeto 1: Casa na Bota</a></li>
+        <li><a href="#sec-9">9. Projeto 2: Águia &amp; Movimento</a></li>
+        <li><a href="#sec-10">10. Projeto 3: Ponto de Fuga 3D</a></li>
+      </ul>
+      <a href="#sec-11" class="nav-cat-link tasks" data-sections="sec-11,sec-12,sec-13">Entrega &amp; Referência</a>
+      <ul>
+        <li><a href="#sec-11">11. Trabalhos a Entregar (4)</a></li>
+        <li><a href="#sec-12">12. Glossário PT / Adobe / EN &amp; Atalhos</a></li>
+        <li><a href="#sec-13">13. Revisão Técnica &amp; Correções</a></li>
+      </ul>
+    </nav>
+
+    <button class="reset-btn" id="resetProgress">Limpar progresso guardado</button>
+  </aside>
+
+  <main>
+
+    <!-- SECÇÃO 1 -->
+    <section class="section-card" id="sec-1">
+      <div class="section-header">
+        <h2>1. Fundamentos: RAW, Camera RAW e Escolha de Software</h2>
+        <span class="timestamp">Aula 1 (Pt. 1): 00:00 – 04:50</span>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-1a" />
+          <label for="chk-1a"><strong>Ficheiro RAW:</strong> Formato "cru" sem processamento final da câmara, funcionando como um negativo digital com toda a informação captada pelo sensor.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-1b" />
+          <label for="chk-1b"><strong>Extensões comuns:</strong> Variam por fabricante — <code>CR2</code> / <code>CR3</code> (Canon), <code>NEF</code> (Nikon), <code>ARW</code> (Sony) e <code>DNG</code> (Adobe / Apple ProRAW). <em>Nota de revisão:</em> na aula foi referido <code>HEIC</code> (iPhone), mas <code>HEIC</code> é um formato comprimido (sucessor do JPG), não um RAW verdadeiro (ver <a href="#sec-13" style="color:var(--accent);">Secção 13</a>).</label>
+        </li>
+      </ul>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-target="tab-ps-lr">Photoshop vs. Lightroom Classic</button>
+        <button class="tab-btn" data-target="tab-lrc-lr">Lightroom Classic (LrC) vs. Lightroom (Lr)</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-ps-lr">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <h4>Photoshop + Camera RAW</h4>
+            <p>Edita <strong>uma fotografia de cada vez</strong>. Indicado para retoque fino, manipulações avançadas e trabalho por camadas através do plugin Camera RAW.</p>
+          </div>
+          <div class="compare-col">
+            <h4>Lightroom Classic (LrC)</h4>
+            <p>Concebido para gerir, catalogar e editar <strong>grandes lotes de fotografias</strong> (ex.: centenas de fotos de um evento) de forma rápida e uniforme.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-lrc-lr">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <h4>Lightroom Classic (LrC)</h4>
+            <p>Versão desktop completa: gestão local por catálogos, controlo avançado e módulos de saída (<em>Livro</em>, <em>Apresentação</em>, <em>Impressão</em>, <em>Web</em>).</p>
+          </div>
+          <div class="compare-col">
+            <h4>Lightroom (Lr)</h4>
+            <p>Versão simplificada orientada à nuvem e dispositivos móveis, com menos funcionalidades avançadas de catalogação e exportação.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewer-box" data-viewer="sec1" data-current-key="s1_full">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s1_full" data-cap="Comparação geral: Lightroom Classic (fluxo em lote e catálogos) vs. Camera Raw (plugin do Photoshop para imagem única).">Vista Geral</button>
+            <button class="view-btn" data-key="s1_lrc" data-cap="Zoom no Lightroom Classic: organização por módulos, edição em lote e barra inferior com extensões RAW (CR2, NEF, ARW, HEIC).">Zoom: Lightroom &amp; RAW</button>
+            <button class="view-btn" data-key="s1_acr" data-cap="Zoom no Adobe Camera Raw: controlos básicos não destrutivos aplicados a uma fotografia individual no Photoshop.">Zoom: Camera Raw</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s1_full.webp" alt="Lightroom Classic vs Camera Raw" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Comparação geral: Lightroom Classic (fluxo em lote e catálogos) vs. Camera Raw (plugin do Photoshop para imagem única).</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section class="section-card" id="sec-2">
+      <div class="section-header">
+        <h2>2. Estrutura do Programa e Gestão de Catálogos</h2>
+        <span class="timestamp">Aula 1 (Pt. 1): 06:41 – 09:25</span>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-2a" />
+          <label for="chk-2a"><strong>O que é o Catálogo:</strong> É a base de dados do Lightroom (por defeito em <em>Imagens &gt; Lightroom</em>). Não guarda as fotos dentro de si — apenas regista o caminho dos ficheiros no disco e o histórico de edições não destrutivas.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-2b" />
+          <label for="chk-2b"><strong>Vários Catálogos:</strong> Podes separar projetos por ano (ex.: <code>2026</code>, <code>2027</code>) ou por cliente criando ou renomeando catálogos.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-2c" />
+          <label for="chk-2c"><strong>Aviso de ficheiros movidos:</strong> Se moveres ou apagares fotos fora do Lightroom, surge um ícone de alerta (triângulo/exclamação) a pedir para relocalizar os originais.</label>
+        </li>
+      </ul>
+
+      <p style="font-size:0.89rem; color:var(--text-muted); margin-top:12px;"><strong>Explorador dos 7 Módulos (clique para ver a função):</strong></p>
+      <div class="module-pills" id="modulePills">
+        <button class="module-pill active" data-desc="<strong>Biblioteca (Library):</strong> Importar, organizar, classificar, criar coleções, gerir palavras-chave e metadados.">Biblioteca / Library</button>
+        <button class="module-pill" data-desc="<strong>Revelação (Develop):</strong> Edição não destrutiva de exposição, cor, recorte, nitidez e ajustes locais.">Revelação / Develop</button>
+        <button class="module-pill" data-desc="<strong>Mapa (Map):</strong> Associar fotografias a localizações geográficas ou ler coordenadas GPS gravadas pela câmara.">Mapa / Map</button>
+        <button class="module-pill" data-desc="<strong>Livro (Book):</strong> Montar álbuns e portefólios paginados com texto e exportar diretamente para PDF.">Livro / Book</button>
+        <button class="module-pill" data-desc="<strong>Apresentação (Slideshow):</strong> Criar apresentações com duração, transições, música e exportação em vídeo MP4.">Apresentação / Slideshow</button>
+        <button class="module-pill" data-desc="<strong>Impressão (Print):</strong> Preparar folhas de impressão com múltiplas fotos e tamanhos na mesma folha.">Impressão / Print</button>
+        <button class="module-pill" data-desc="<strong>Web:</strong> Gerar galerias HTML prontas a publicar online a partir das fotos selecionadas.">Web</button>
+      </div>
+      <div class="module-detail" id="moduleDetail">
+        <strong>Biblioteca (Library):</strong> Importar, organizar, classificar, criar coleções, gerir palavras-chave e metadados.
+      </div>
+
+      <div class="viewer-box" data-viewer="sec2" data-current-key="s2_topbar">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s2_topbar" data-cap="Zoom na Barra de Módulos superior: acesso rápido a Biblioteca, Revelação, Mapa, Livro, Apresentação, Impressão e Web.">Zoom: Barra dos 7 Módulos</button>
+            <button class="view-btn" data-key="s2_cat" data-cap="Zoom no Painel Esquerdo: Catálogo (Todas as Fotografias, Coleção Rápida, Importação Anterior), Pastas e Coleções.">Zoom: Painel Catálogo &amp; Pastas</button>
+            <button class="view-btn" data-key="s2_full" data-cap="Vista completa do módulo Biblioteca com barra superior, grelha central e painéis laterais.">Vista Geral</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s2_topbar.webp" alt="Barra de Módulos e Painel Catálogo" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Zoom na Barra de Módulos superior: acesso rápido a Biblioteca, Revelação, Mapa, Livro, Apresentação, Impressão e Web.</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section class="section-card" id="sec-3">
+      <div class="section-header">
+        <h2>3. Importação e Organização em Coleções (Biblioteca)</h2>
+        <span class="timestamp">Aula 1 (Pt. 1): 09:06 – 12:30</span>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-3a" />
+          <label for="chk-3a"><strong>Importar fotografias:</strong> Clicar em <strong>Importar</strong> (<em>Import</em>, canto inferior esquerdo), navegar até à pasta de origem, desmarcar o que não interessa e confirmar em <strong>Importar</strong> (canto inferior direito).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-3b" />
+          <label for="chk-3b"><strong>Edição offline (com Visualizações Inteligentes):</strong> Podes continuar a editar mesmo com o disco externo desligado — o Lightroom aplica as alterações ao voltar a ligar o disco. <em>Nota do programa:</em> exige ter ativado <strong>Criar Visualizações Inteligentes</strong> (<code>Build Smart Previews</code>) na importação ou via <em>Biblioteca &gt; Visualizações</em>.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-3c" />
+          <label for="chk-3c"><strong>Criar Coleção:</strong> No painel <em>Coleções</em> (<em>Collections</em>), clicar em <strong>+ &gt; Criar Coleção</strong> (ex.: <code>TM04</code>), selecionar as fotos (<code>Shift</code> ou <code>Ctrl</code>) e arrastar <strong>pelo centro da fotografia</strong> para cima da coleção.</label>
+        </li>
+      </ul>
+
+      <div class="viewer-box" data-viewer="sec3" data-current-key="s3_create">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s3_create" data-cap="Zoom no menu Coleções: clicar no botão '+' > Criar Coleção e atribuir o nome da coleção (ex.: TM04).">Zoom: Criar Coleção TM04</button>
+            <button class="view-btn" data-key="s3_drag" data-cap="Zoom na grelha: selecionar as fotografias pretendidas e arrastar pelo centro da miniatura para dentro da coleção TM04.">Zoom: Arrastar Fotos</button>
+            <button class="view-btn" data-key="s3_full" data-cap="Vista completa da janela de Importação e organização no painel Coleções.">Vista Geral</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s3_create.webp" alt="Criar Coleção TM04 e Importação" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Zoom no menu Coleções: clicar no botão '+' &gt; Criar Coleção e atribuir o nome da coleção (ex.: TM04).</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section class="section-card" id="sec-4">
+      <div class="section-header">
+        <h2>4. Histograma, Palavras-Chave, Metadados e Renomeação</h2>
+        <span class="timestamp">Aula 1 (Pt. 1): 13:55 – 19:50</span>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-4a" />
+          <label for="chk-4a"><strong>Histograma RGB:</strong> Mostra a distribuição tonal — pretos à esquerda, meios-tons ao centro e brancos à direita. Picos encostados às extremidades indicam perda de detalhe nas sombras ou luzes queimadas.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-4b" />
+          <label for="chk-4b"><strong>Revelação Rápida (Quick Develop):</strong> Ajustes rápidos de exposição, contraste e balanço de brancos diretamente no módulo Biblioteca.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-4c" />
+          <label for="chk-4c"><strong>Palavras-Chave (Keywording):</strong> Adicionar etiquetas descritivas separadas por vírgula (ex.: <code>retrato, people</code>) e filtrar instantaneamente através da lista de palavras-chave.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-4d" />
+          <label for="chk-4d"><strong>Metadados &amp; Direitos de Autor:</strong> Preencher título, descrição (acessibilidade) e direitos de autor. Ficam embebidos no ficheiro exportado para proteção legal de autoria.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-4e" />
+          <label for="chk-4e"><strong>Renomeação em lote:</strong> Menu <em>Biblioteca &gt; Renomear Fotografias</em> (<em>Library &gt; Rename Photos</em>) &gt; <em>Nome Personalizado - Sequência</em> para numerar centenas de fotos de uma só vez (ex.: <code>TM04-1</code>, <code>TM04-2</code>...).</label>
+        </li>
+      </ul>
+
+      <div class="viewer-box" data-viewer="sec4" data-current-key="s4_hist">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s4_hist" data-cap="Zoom no topo do painel direito: leitura do Histograma RGB (ISO, abertura, velocidade) e controlos rápidos na Revelação Rápida.">Zoom: Histograma &amp; Revelação Rápida</button>
+            <button class="view-btn" data-key="s4_meta" data-cap="Zoom nos painéis inferiores: adição de etiquetas em Palavras-Chave e preenchimento de Direitos de Autor/Autor em Metadados.">Zoom: Palavras-Chave &amp; Metadados</button>
+            <button class="view-btn" data-key="s4_full" data-cap="Vista completa do painel direito do módulo Biblioteca.">Vista Geral</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s4_hist.webp" alt="Histograma, Revelação Rápida, Palavras-Chave e Metadados" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Zoom no topo do painel direito: leitura do Histograma RGB (ISO, abertura, velocidade) e controlos rápidos na Revelação Rápida.</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section class="section-card" id="sec-5">
+      <div class="section-header">
+        <h2>5. Módulos Complementares e Saída de Projetos</h2>
+        <span class="timestamp">Aula 1 (Pt. 1 &amp; Pt. 2)</span>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-5a" />
+          <label for="chk-5a"><strong>Mapa (Map):</strong> Arrastar fotografias para pontos exatos no mapa ou visualizar automaticamente as coordenadas GPS gravadas pela câmara/telemóvel.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-5b" />
+          <label for="chk-5b"><strong>Livro (Book):</strong> Definir formato (ex.: vertical/<em>Portrait</em>), <em>layout</em> das páginas, textos e fundos, e exportar diretamente em <strong>PDF</strong> (capa/contracapa + miolo) para portefólios ou gráfica.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-5c" />
+          <label for="chk-5c"><strong>Apresentação (Slideshow):</strong> Configurar molduras, sombras, ecrã de abertura/encerramento, duração (ex.: <code>4s</code>), transição (<code>2,5s</code>), <em>Pan and Zoom</em>, música e exportar em <strong>MP4 (H.264)</strong> via <strong>Exportar Vídeo</strong>.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-5d" />
+          <label for="chk-5d"><strong>Impressão — Pacote de Imagens (<em>Picture Package</em>):</strong> Combinar numa só folha vários tamanhos da mesma fotografia (ex.: 1 grande para os pais, 2 médias para os avós, várias pequenas para familiares) e mandar imprimir diretamente.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-5e" />
+          <label for="chk-5e"><strong>Web — Galeria Clássica (<em>Classic Gallery</em>):</strong> Preencher <em>Título do Site</em> (<code>Site Title</code>), contacto, e-mail, <em>Placa de Identidade</em> (<code>Identity Plate</code>) e cores de texto/fundo (<code>Index Background</code>). Usar <strong>Exportar</strong> (<em>Export</em> — não publicar direto no programa) para gerar o ficheiro <code>index.html</code> + CSS (editável posteriormente em código).</label>
+        </li>
+      </ul>
+      <div class="callout">
+        <strong class="c-title">Aplicação prática (Pt. 2):</strong> O módulo <strong>Apresentação de Diapositivos</strong> (<em>Slideshow</em>) aplica o fundo (<em>Background</em>) a todos os diapositivos e serve como ferramenta comercial — por exemplo, fotógrafos de casamentos usam-no para apresentar rapidamente as melhores fotos com música e vender o vídeo final aos noivos.
+      </div>
+
+      <div class="viewer-box" data-viewer="sec5" data-current-key="s5_book">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s5_book" data-cap="Zoom no módulo Livro: escolha do layout de página, margens, fundo, numeração e exportação direta para PDF.">Zoom: Módulo Livro</button>
+            <button class="view-btn" data-key="s5_slide" data-cap="Zoom no módulo Apresentação: definição da música, duração dos slides, transição e botão Exportar Vídeo (MP4).">Zoom: Módulo Apresentação &amp; Exportar</button>
+            <button class="view-btn" data-key="s5_full" data-cap="Vista comparativa dos dois principais módulos de exportação de projetos (Livro e Apresentação).">Vista Geral</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s5_book.webp" alt="Módulos Livro e Apresentação" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Zoom no módulo Livro: escolha do layout de página, margens, fundo, numeração e exportação direta para PDF.</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECÇÃO 6 -->
+    <section class="section-card" id="sec-6">
+      <div class="section-header">
+        <h2>6. Módulo Revelação (Develop): Luz, Cor, Máscaras e Geometria</h2>
+        <span class="timestamp">Aula 1 (Pt. 2) — Lightroom Classic</span>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-6a" />
+          <label for="chk-6a"><strong>Alertas de Corte no Histograma (atalho <kbd>J</kbd>):</strong> Ativar os dois triângulos no topo do histograma — <strong>triângulo esquerdo (<span class="dot dot-blue"></span>Azul)</strong> mostra zonas <em>subexpostas</em> (pretos sem detalhe); <strong>triângulo direito (<span class="dot dot-red"></span>Vermelho)</strong> mostra zonas <em>sobrexpostas/queimadas</em> (brancos sem detalhe).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-6b" />
+          <label for="chk-6b"><strong>Temperatura &amp; Tonalidade / Colorido (<em>Temp / Tint</em>):</strong> <em>Temperatura</em> aquece (amarelo/verão) ou arrefece (azul/inverno); <em>Tonalidade</em> compensa desvios com <strong>verde</strong> ou <strong>magenta</strong> (ex.: manter verdes naturais numa fotografia fria de inverno).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-6c" />
+          <label for="chk-6c"><strong>Controlos Básicos (<em>Basic</em>):</strong> Ajustar <em>Exposição</em> (<code>Exposure</code>), <em>Contraste</em> (<code>Contrast</code> — mais alto = imagem dura/marcada; mais baixo = aspeto suave, plano/<em>flat</em> e etéreo, muito usado em retratos de noivas), <em>Realces</em> (<code>Highlights</code>), <em>Sombras</em> (<code>Shadows</code>), <em>Brancos</em> (<code>Whites</code>) e <em>Pretos</em> (<code>Blacks</code>).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-6d" />
+          <label for="chk-6d"><strong>Correção de Olhos Vermelhos (<em>Red Eye</em>):</strong> Clicar no ícone do olho e escolher o modo correto — <strong>Olhos Vermelhos</strong> (<code>Red Eye</code>) para humanos ou <strong>Olhos de Animais</strong> (<code>Pet Eye</code>) para animais de estimação.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-6e" />
+          <label for="chk-6e"><strong>Misturador de Cores (<em>Color Mixer</em>):</strong> Altera uma gama de cor através de <em>Matiz</em> (<code>Hue</code> — muda a cor, ex.: camisola lilás → rosa), <em>Saturação</em> (<code>Saturation</code> — intensidade) e <em>Luminância</em> (<code>Luminance</code> — brilho). <em>Nota:</em> afeta <strong>todos</strong> os elementos da foto com essa cor.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-6f" />
+          <label for="chk-6f"><strong>Máscaras Seletivas (<em>Masking</em>):</strong> Usar deteção automática de <strong>Sujeito</strong> (<code>Subject</code>) ou <strong>Céu</strong> (<code>Sky</code>), ou aplicar um <strong>Degradê Linear</strong> (<code>Linear Gradient</code>, escurecer um lado) e <strong>Degradê Radial</strong> (<code>Radial Gradient</code>, destacar/iluminar um rosto). Disponíveis também <strong>Predefinições</strong> (<code>Presets</code>) no painel esquerdo.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-6g" />
+          <label for="chk-6g"><strong>Transformar, Correções &amp; Desfoque da Lente:</strong> Em <em>Transformar</em> (<code>Transform</code> &gt; modo <strong>Guiado</strong> / <code>Guided Upright</code>), traçar 2 a 4 linhas paralelas a quadros, paredes ou horizontes para endireitar fotos tortas; usar <em>Correções da Lente</em> (<code>Lens Corrections</code>) para grande-angulares e <em>Desfoque da Lente</em> (<code>Lens Blur</code> &gt; <code>Apply</code>) para desfocar fundos distrativos.</label>
+        </li>
+      </ul>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-target="tab-basic-curve">Controlos Básicos vs. Curva de Tons ("S")</button>
+        <button class="tab-btn" data-target="tab-mixer-mask">Misturador de Cores vs. Máscaras</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-basic-curve">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <h4>Controlos Básicos (Recomendado na aula)</h4>
+            <p>Ajustar separadamente <em>Exposição, Contraste, Realces, Sombras, Brancos e Pretos</em> oferece maior flexibilidade e resultados mais naturais sem gerar alertas de corte indesejados.</p>
+          </div>
+          <div class="compare-col">
+            <h4>Curva de Tons em "S" (Tone Curve)</h4>
+            <p>Popular entre muitos fotógrafos para dar contraste, mas tende a criar <strong>subexposição</strong> (zonas a azul), obrigando depois a corrigir manualmente na exposição e nos pretos.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-mixer-mask">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <h4>Misturador de Cores (Global)</h4>
+            <p>Trabalha diretamente sobre a gama cromática inteira da foto. Se mudares roxo para rosa numa camisola e houver flores roxas no fundo, as flores também mudam.</p>
+          </div>
+          <div class="compare-col">
+            <h4>Máscaras (Seletivo) ou Photoshop</h4>
+            <p>Quando precisas de alterar apenas uma pessoa, um rosto ou um objeto isolado sem afetar o resto da fotografia, recorre às <em>Máscaras</em> do Lightroom ou envia a foto para o Photoshop.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="viewer-box" data-viewer="sec6" data-current-key="s6_full">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s6_full" data-cap="Vista completa do Módulo Revelação (Develop): retrato com alertas de corte, barra de ferramentas (Máscaras / Olhos Vermelhos) e painel direito.">Vista Geral</button>
+            <button class="view-btn" data-key="s6_basic" data-cap="Zoom no Histograma (triângulo azul = subexposto à esquerda; vermelho = sobrexposto à direita) e Controlos Básicos (Temperatura, Tonalidade, Exposição, Contraste).">Zoom: Histograma &amp; Básicos</button>
+            <button class="view-btn" data-key="s6_color" data-cap="Zoom no Misturador de Cores (Matiz, Saturação, Luminância), Transformar e Desfoque da Lente.">Zoom: Cor, Transformar &amp; Lente</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s6_full.webp" alt="Módulo Revelação do Lightroom Classic" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Vista completa do Módulo Revelação (Develop): retrato com alertas de corte, barra de ferramentas (Máscaras / Olhos Vermelhos) e painel direito.</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section class="section-card" id="sec-7">
+      <div class="section-header">
+        <h2>7. Integração Lightroom ↔ Photoshop e Exportação Final</h2>
+        <span class="timestamp">Aula 1 (Pt. 2) — Fluxo Não-Destrutivo</span>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-7a" />
+          <label for="chk-7a"><strong>Enviar para o Photoshop (Editar Cópia):</strong> No Lightroom, ir a <em>Fotografia &gt; Editar em &gt; Editar no Adobe Photoshop</em> (<code>Photo &gt; Edit In &gt; Edit in Adobe Photoshop</code>) e escolher sempre <strong>Editar uma cópia</strong> (<code>Edit a Copy</code>) para proteger o original.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-7b" />
+          <label for="chk-7b"><strong>Remover objetos indesejados no Photoshop:</strong> Selecionar o elemento (ex.: escadote) com a <strong>Ferramenta Laço</strong> (<code>Lasso Tool</code>) &gt; <em>Editar &gt; Preenchimento Sensível ao Conteúdo</em> (<code>Edit &gt; Content-Aware Fill</code>) &gt; <strong>Aplicar</strong> (<code>Apply</code>).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-7c" />
+          <label for="chk-7c"><strong>Trabalhar em 2 passos separados:</strong> Remover primeiro o objeto principal e, numa <strong>segunda seleção separada</strong>, remover a sua sombra (evita que o algoritmo baralhe a textura envolvente). Fechar o Photoshop e confirmar <strong>Guardar</strong> para a foto regressar editada ao Lightroom.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-7d" />
+          <label for="chk-7d"><strong>Exportação obrigatória no Lightroom (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>):</strong> Ir ao módulo <strong>Biblioteca</strong> em vista de <em>Grelha</em> (<kbd>G</kbd>) para confirmar visualmente que <strong>todas</strong> as fotografias pretendidas estão selecionadas (evita exportar só uma foto!) &gt; <em>Ficheiro &gt; Exportar</em> (<code>File &gt; Export</code>), definir pasta/subpasta e formato: <strong>JPG</strong> (entrega final/web) ou <strong>DNG</strong> (formato RAW universal da Adobe, referido na aula como "RAW simplificado").</label>
+        </li>
+      </ul>
+
+      <div class="callout danger">
+        <strong class="c-title">Regra crítica do Lightroom Classic:</strong>
+        O Lightroom <strong>não tem botão "Guardar"</strong> nem altera os ficheiros originais no disco. Se fechares o programa sem fazer <strong>Exportar</strong>, as edições mantêm-se visíveis quando voltares a abrir o Lightroom, mas os ficheiros nas pastas do Windows permanecem intactos/sem edição.
+      </div>
+
+      <div class="viewer-box" data-viewer="sec7" data-current-key="s7_full">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s7_full" data-cap="Fluxo completo: envio de cópia do Lightroom para o Photoshop (Content-Aware Fill) à esquerda e Exportação em lote (DNG/JPG) na Biblioteca à direita.">Vista Geral</button>
+            <button class="view-btn" data-key="s7_bridge" data-cap="Zoom na Ponte LrC → Ps: Fotografia > Editar em > Adobe Photoshop (Editar uma cópia) + Ferramenta Laço e Preenchimento Sensível ao Conteúdo em 2 fases.">Zoom: Ponte LrC → Photoshop</button>
+            <button class="view-btn" data-key="s7_export" data-cap="Zoom na Biblioteca e janela Exportar: selecionar todas as fotos (Ctrl+A) e exportar em JPEG ou DNG (o Lightroom não tem botão Guardar).">Zoom: Biblioteca &amp; Exportar</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s7_full.webp" alt="Ponte Lightroom Photoshop e Exportação" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Fluxo completo: envio de cópia do Lightroom para o Photoshop (Content-Aware Fill) à esquerda e Exportação em lote (DNG/JPG) na Biblioteca à direita.</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 8 -->
+    <section class="section-card" id="sec-8">
+      <div class="section-header">
+        <h2>8. Fotocomposição — Projeto 1: Casa na Bota (7 Elementos)</h2>
+        <span class="timestamp ps">Aula 1 (Pt. 2 &amp; Pt. 3) — Photoshop</span>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
+        <strong>7 elementos utilizados:</strong> floresta (base), bota, mocho, porta, janela, chaminé e fumo.
+      </p>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-8a" />
+          <label for="chk-8a"><strong>Alargar o fundo com IA:</strong> Método da aula: usar a <strong>Ferramenta de Corte</strong> (<code>Crop Tool</code>) para expandir a tela; selecionar a floresta original deixando uma ligeira margem interior &gt; <em>Selecionar &gt; Inverter</em> (<code>Select &gt; Inverse</code>) &gt; <strong>Preenchimento Generativo</strong> (<code>Generative Fill</code>) &gt; clicar em <strong>Gerar</strong> (sem texto) e escolher a melhor das 3 variações. <em>Alternativa direta no Ps recente:</em> na barra da <code>Crop Tool</code>, escolher <em>Preenchimento: Expansão Generativa</em> (<code>Generative Expand</code>).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-8b" />
+          <label for="chk-8b"><strong>Recortar e posicionar elementos:</strong> Abrir cada imagem (<code>File &gt; Open</code>), clicar em <strong>Remover Fundo</strong> (<code>Remove Background</code>), arrastar para o projeto principal e redimensionar com <kbd>Ctrl</kbd>+<kbd>T</kbd> (usar <kbd>Ctrl</kbd>+<kbd>-</kbd> / <kbd>Ctrl</kbd>+<kbd>+</kbd> para zoom).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-8c" />
+          <label for="chk-8c"><strong>Efeito de bota "enterrada":</strong> Na camada da floresta, selecionar folhas/terra com a <strong>Ferramenta Laço</strong> (<code>Lasso Tool</code>) &gt; <kbd>Ctrl</kbd>+<kbd>C</kbd> &gt; criar nova camada acima da bota &gt; <kbd>Ctrl</kbd>+<kbd>V</kbd> e posicionar sobre a sola.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-8d" />
+          <label for="chk-8d"><strong>Harmonizar cor/temperatura (Camera Raw):</strong> Clicar com o botão direito na máscara do elemento &gt; <strong>Aplicar Máscara de Camada</strong> (<code>Apply Layer Mask</code>) &gt; <em>Filtro &gt; Filtro do Camera Raw</em> (<code>Camera Raw Filter</code>) para escurecer a porta (<em>Matiz/Saturação</em>) ou aquecer/dourar a chaminé (<em>Temperatura</em>).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-8e" />
+          <label for="chk-8e"><strong>Curvar porta e janela:</strong> Selecionar a camada &gt; <kbd>Ctrl</kbd>+<kbd>T</kbd> &gt; botão direito &gt; <strong>Deformar</strong> (<code>Warp</code>) e ajustar as alças de curva para acompanhar o volume arredondado da bota.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-8f" />
+          <label for="chk-8f"><strong>Chaminé atrás do mocho &amp; limpeza:</strong> Dar nomes às camadas para não perder a organização; arrastar a camada da chaminé para <em>baixo</em> da camada do mocho e limpar suavemente a base com a <strong>Borracha</strong> (<code>Eraser</code>).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-8g" />
+          <label for="chk-8g"><strong>Fumo em fundo preto (Modo Ecrã):</strong> Cortar sobras com <code>Crop</code> (<kbd>Enter</kbd>), remover o cadeado da camada, arrastar para a chaminé, mudar o <strong>Modo de Mistura</strong> de <code>Normal</code> para <strong>Ecrã</strong> (<code>Screen</code> em EN / <strong>Divisão</strong> no Adobe PT-BR — apaga o preto) e usar <strong>Duplicar Camada</strong> (<code>Duplicate Layer</code>) para reforçar a densidade.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-8h" />
+          <label for="chk-8h"><strong>Gravação obrigatória:</strong> <em>Ficheiro &gt; Guardar Como</em> (<code>Save As</code>) em <strong>PSD</strong> (mantém todas as camadas para avaliação) + cópia final em <strong>PNG</strong> ou <strong>JPG</strong> (no Photoshop atual, usar <em>Guardar uma Cópia</em> / <code>Save a Copy</code> <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> ou <em>Exportar Como</em> para obter JPG/PNG a partir de um ficheiro com camadas).</label>
+        </li>
+      </ul>
+
+      <div class="viewer-box" data-viewer="sec8" data-current-key="s8_full">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s8_full" data-cap="Vista completa do Projeto 1 (Casa na Bota): composição final com malha Deformar (Warp), barra Preenchimento Generativo e painel de 7 Camadas.">Vista Geral</button>
+            <button class="view-btn" data-key="s8_layers" data-cap="Zoom no Painel Camadas: ordem correta das 7 camadas (Fumo no topo até Floresta na base) e Modo de Mistura em Ecrã (Divisão no Adobe PT-BR / Screen em EN).">Zoom: 7 Camadas &amp; Modo Ecrã</button>
+            <button class="view-btn" data-key="s8_warp" data-cap="Zoom na tela da Casa na Bota: malha Deformar (Warp) sobre a janela curva, chaminé atrás do mocho e barra contextual com Preenchimento Generativo.">Zoom: Deformar &amp; IA Generativa</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s8_full.webp" alt="Photoshop Projeto 1 Casa na Bota" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Vista completa do Projeto 1 (Casa na Bota): composição final com malha Deformar (Warp), barra Preenchimento Generativo e painel de 7 Camadas.</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 9 -->
+    <section class="section-card" id="sec-9">
+      <div class="section-header">
+        <h2>9. Fotocomposição — Projeto 2: Criança no Cesto sobre a Águia (5 Elementos)</h2>
+        <span class="timestamp ps">Aula 1 (Pt. 3) — Photoshop</span>
+      </div>
+
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:10px;">
+        <strong>5 elementos utilizados:</strong> céu (fundo), águia, cesto, criança e corda. Foco em máscaras não-destrutivas e sensação de movimento.
+      </p>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-9a" />
+          <label for="chk-9a"><strong>Inverter direção do sujeito:</strong> Após <strong>Remover Fundo</strong> na águia, ir a <em>Editar &gt; Transformação &gt; Virar Horizontalmente</em> (<code>Edit &gt; Transform &gt; Flip Horizontal</code>) para a orientar para o lado desejado.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-9b" />
+          <label for="chk-9b"><strong>Preparar o cesto:</strong> Remover o fundo e apagar a asa do cesto cuidadosamente com a <strong>Borracha</strong> (<code>Eraser Tool</code>) antes de posicionar o cesto sobre a águia.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-9c" />
+          <label for="chk-9c"><strong>Colocar a criança dentro do cesto (Máscara de Camada):</strong> Posicionar a criança sobre o cesto, clicar na sua <strong>Máscara de Camada</strong> (<code>Layer Mask</code>) e pintar a <strong>preto</strong> a parte inferior do corpo (o preto oculta sem destruir; o branco repõe; usar zoom para acertar na borda).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-9d" />
+          <label for="chk-9d"><strong>Simular velocidade de voo (Desfoque de Movimento):</strong> Fazer <strong>Aplicar Máscara de Camada</strong> (<code>Apply Mask</code>) e <strong>Duplicar Camada</strong> (<code>Duplicate Layer</code>) na águia, no cesto e na criança. Nas <strong>3 camadas inferiores</strong>, aplicar <em>Filtro &gt; Desfoque &gt; Desfoque de Movimento</em> (<code>Filter &gt; Blur &gt; Motion Blur</code>, ~44–46 px), mantendo as 3 superiores nítidas.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-9e" />
+          <label for="chk-9e"><strong>Adicionar e moldar cordas:</strong> Ajustar a corda com <kbd>Ctrl</kbd>+<kbd>T</kbd> &gt; <strong>Distorcer</strong> (<code>Distort</code>) e <strong>Deformar</strong> (<code>Warp</code>). Fazer <strong>Duplicar Camada</strong>, mover uma cópia para trás do cesto e limpar os excessos com a <strong>Borracha</strong>. <em>Dica:</em> escolher uma corda fina e de cor próxima do cesto.</label>
+        </li>
+      </ul>
+
+      <p style="font-size:0.89rem; color:var(--text-muted); margin-top:12px;"><strong>Explorador Rápido — Modos de Mistura &amp; Máscaras (clique):</strong></p>
+      <div class="module-pills" id="blendPills">
+        <button class="module-pill active" data-desc="<strong>Ecrã (Screen):</strong> Elimina totalmente o preto puro e preserva tons claros/brancos. Ideal para fumo, fogo, raios ou brilhos sobre fundo preto.">Ecrã / Screen</button>
+        <button class="module-pill" data-desc="<strong>Multiplicar (Multiply):</strong> Elimina o branco puro e escurece a imagem. Ideal para sombras, assinaturas ou desenhos a preto sobre fundo branco (não serve para fumo em fundo preto).">Multiplicar / Multiply</button>
+        <button class="module-pill" data-desc="<strong>Máscara de Camada (Preto / Branco):</strong> Pintar a <em>Preto</em> esconde partes da camada sem apagar definitivamente; pintar a <em>Branco</em> volta a revelar.">Máscara (Preto/Branco)</button>
+        <button class="module-pill" data-desc="<strong>Aplicar Máscara de Camada (Apply Layer Mask):</strong> Consolida o recorte permanentemente na camada. Necessário antes de usar filtros como <em>Camera Raw</em> ou <em>Ponto de Fuga</em>.">Aplicar Máscara</button>
+      </div>
+      <div class="module-detail" id="blendDetail">
+        <strong>Ecrã (Screen):</strong> Elimina totalmente o preto puro e preserva tons claros/brancos. Ideal para fumo, fogo, raios ou brilhos sobre fundo preto.
+      </div>
+
+      <div class="viewer-box" data-viewer="sec9" data-current-key="s9_full">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s9_full" data-cap="Vista completa do Projeto 2 (Águia e Cesto): rasto de velocidade horizontal, Máscara de Camada na criança e diálogo Desfoque de Movimento (45 px).">Vista Geral</button>
+            <button class="view-btn" data-key="s9_layers" data-cap="Zoom no Painel Camadas: Máscara de Camada (preto oculta / branco repõe) na Criança e camadas duplicadas (Nítida por cima, Desfoque por baixo).">Zoom: Máscara &amp; Camadas</button>
+            <button class="view-btn" data-key="s9_blur" data-cap="Zoom no filtro Desfoque de Movimento (Motion Blur): Distância ~45 px aplicada apenas às cópias inferiores para criar sensação de voo.">Zoom: Desfoque de Movimento</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s9_full.webp" alt="Photoshop Projeto 2 Águia e Desfoque de Movimento" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Vista completa do Projeto 2 (Águia e Cesto): rasto de velocidade horizontal, Máscara de Camada na criança e diálogo Desfoque de Movimento (45 px).</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 10 -->
+    <section class="section-card" id="sec-10">
+      <div class="section-header">
+        <h2>10. Perspetiva 3D com Ponto de Fuga (Caixas &amp; Prédio)</h2>
+        <span class="timestamp ps">Aula 1 (Pt. 3) — Filtro Vanishing Point</span>
+      </div>
+
+      <div class="callout warn">
+        <strong class="c-title">Código de Cores da Grelha de Ponto de Fuga:</strong>
+        <span class="dot dot-blue"></span><strong>Azul:</strong> perspetiva válida (ideal) &nbsp;|&nbsp;
+        <span class="dot dot-yellow"></span><strong>Amarelo:</strong> tolerada (ligeira imprecisão) &nbsp;|&nbsp;
+        <span class="dot dot-red"></span><strong>Vermelho:</strong> inválida — o Photoshop não aceita; ajustar os vértices até mudar de cor.
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-10a" />
+          <label for="chk-10a"><strong>Preparar a base:</strong> Se o objeto tiver máscara (ex.: caixas recortadas), fazer primeiro <strong>Aplicar Máscara de Camada</strong> (<code>Apply Layer Mask</code>). Ocultar temporariamente outras camadas para criar a grelha sem interferência visual.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-10b" />
+          <label for="chk-10b"><strong>Criar a grelha de perspetiva:</strong> Ir a <em>Filtro &gt; Ponto de Fuga</em> (<code>Filter &gt; Vanishing Point</code>) e marcar os 4 cantos da primeira face. Com a ferramenta <strong>Criar Plano</strong> (<kbd>C</kbd> / <code>Create Plane</code>) ativa, para puxar uma <strong>face adjacente a 90º</strong> (lateral ou topo), manter premida a tecla <kbd>Ctrl</kbd> (Windows) / <kbd>Cmd</kbd> (Mac) enquanto se arrasta o ponto central de uma aresta (sem <kbd>Ctrl</kbd>, apenas redimensiona o plano atual). Confirmar em <strong>OK</strong>.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-10c" />
+          <label for="chk-10c"><strong>Projetar imagens numa camada vazia:</strong> Criar uma <strong>nova camada vazia</strong> por cima da base; abrir a imagem a aplicar (ex.: golfinho, macaco, lagarto) &gt; <kbd>Ctrl</kbd>+<kbd>A</kbd> &gt; <kbd>Ctrl</kbd>+<kbd>C</kbd>; regressar à camada vazia &gt; <em>Filtro &gt; Ponto de Fuga</em> &gt; <kbd>Ctrl</kbd>+<kbd>V</kbd> e arrastar para dentro da grelha (premir <kbd>T</kbd> ou <kbd>Ctrl</kbd>+<kbd>T</kbd> para ativar as alças de redimensionamento lá dentro).</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-10d" />
+          <label for="chk-10d"><strong>Acabamento Caixas ("SAVE THE ZOO"):</strong> Ocultar/apagar as caixas originais; remendar faces de topo com <strong>Laço Poligonal</strong> (<code>Polygonal Lasso</code>) + <strong>Conta-gotas</strong> (<code>Eyedropper</code>) + <strong>Balde de Tinta</strong> (<code>Paint Bucket</code>); criar fundo com <strong>Degradê</strong> (<code>Gradient</code>, ex.: laranja), aparar com <code>Crop</code> e aplicar <strong>Estilos</strong> (<code>Styles</code>, ex.: vidro) no texto.</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-10e" />
+          <label for="chk-10e"><strong>Profundidade e sombra no Prédio:</strong> Selecionar uma fachada lateral com o <strong>Laço Poligonal</strong>, criar uma <strong>nova camada vazia</strong> por cima da imagem projetada, aplicar um <strong>Degradê</strong> (branco para cinzento) e reduzir a <strong>Opacidade</strong> (<code>Opacity</code>) para simular luz e sombra entre fachadas.</label>
+        </li>
+      </ul>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-target="tab-vp-box">Aplicação: Caixas Empilhadas</button>
+        <button class="tab-btn" data-target="tab-vp-bld">Aplicação: Fachada de Prédio</button>
+        <button class="tab-btn" data-target="tab-vp-err">Erros Comuns a Evitar</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-vp-box">
+        Cria-se uma grelha de Ponto de Fuga por caixa (ocultando as restantes durante a marcação) e uma <strong>camada vazia dedicada</strong> acima de cada caixa. No final, escondem-se as caixas de cartão originais para ficarem apenas os blocos ilustrados sobre um fundo em degradê com tipografia.
+      </div>
+      <div class="tab-panel" id="tab-vp-bld">
+        Ideal para publicidade exterior/mockups (ex.: revestir um edifício com uma campanha). Se a imagem do prédio for muito pequena, fazer zoom (ex.: 400%) dentro do <em>Ponto de Fuga</em> para acertar nos vértices. A camada separada com degradê cinzento semitransparente numa das fachadas é essencial para o realismo 3D.
+      </div>
+      <div class="tab-panel" id="tab-vp-err">
+        <ul style="padding-left:18px;">
+          <li><strong>Aplicar degradê na camada do lagarto/imagem:</strong> apaga a textura — usa sempre uma <em>nova camada vazia</em> por cima.</li>
+          <li><strong>Esquecer <code>Ctrl+C</code> depois de <code>Ctrl+A</code>:</strong> o <code>Ctrl+V</code> dentro do Ponto de Fuga não cola nada.</li>
+          <li><strong>Usar fotos de baixa resolução:</strong> ficam pixelizadas ao esticar na perspetiva.</li>
+        </ul>
+      </div>
+
+      <div class="viewer-box" data-viewer="sec10" data-current-key="s10_full">
+        <div class="viewer-toolbar">
+          <div class="view-switch">
+            <button class="view-btn active" data-key="s10_full" data-cap="Vista completa do filtro Ponto de Fuga (Vanishing Point): ferramenta Criar Plano (C), grelha azul 3D em duas faces perpendiculares e legenda de cores.">Vista Geral</button>
+            <button class="view-btn" data-key="s10_grid" data-cap="Zoom na Grelha 3D: ferramenta Criar Plano (C) e planos dobrados a 90º (Ctrl + arrastar nó central) com o póster projetado em perspetiva.">Zoom: Grelha 3D &amp; Criar Plano</button>
+            <button class="view-btn" data-key="s10_legend" data-cap="Zoom na Legenda e Atalhos do filtro: Azul = Válido, Amarelo = Tolerado, Vermelho = Inválido, mais os atalhos C, Ctrl+arrastar e Ctrl+V / T.">Zoom: Código de Cores &amp; Atalhos</button>
+          </div>
+          <div class="inline-lang-toggle" title="Alternar idioma da imagem">
+            <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+            <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+        <div class="viewer-stage">
+          <img src="img/pt_s10_full.webp" alt="Photoshop Filtro Ponto de Fuga 3D" />
+        </div>
+        <div class="viewer-caption">
+          <span class="cap-text">Vista completa do filtro Ponto de Fuga (Vanishing Point): ferramenta Criar Plano (C), grelha azul 3D em duas faces perpendiculares e legenda de cores.</span>
+          <button class="btn-expand">Ampliar / Zoom</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 11 -->
+    <section class="section-card" id="sec-11">
+      <div class="section-header">
+        <h2>11. Trabalhos a Entregar (Checklist de Avaliação)</h2>
+        <span class="timestamp tasks">4 Entregas Obrigatórias</span>
+      </div>
+
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-11a" />
+          <label for="chk-11a">
+            <strong>Trabalho 1 — Edição de Fotografias</strong> <span class="tag-chip">Lightroom ou Photoshop</span> <span class="tag-chip amber">Mín. 3 fotos</span><br/>
+            Escolher pelo menos <strong>3 das 27 fotografias</strong> enviadas e corrigir os erros técnicos e/ou melhorá-las criativamente. Se usares Lightroom, não esquecer de <strong>Exportar</strong> no módulo Biblioteca.
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-11b" />
+          <label for="chk-11b">
+            <strong>Trabalho 2 — Fotocomposição (Réplica da Aula)</strong> <span class="tag-chip">Photoshop</span> <span class="tag-chip green">Nome: comp</span> <span class="tag-chip red">PSD + PNG/JPG</span><br/>
+            Escolher e replicar uma das composições demonstradas (<em>Casa na Bota</em> ou <em>Criança no Cesto sobre a Águia</em>). Guardar como <code>comp.psd</code> (com todas as camadas) + cópia em <code>.png</code> ou <code>.jpg</code>.
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-11c" />
+          <label for="chk-11c">
+            <strong>Trabalho 3 — Exercício de Ponto de Fuga</strong> <span class="tag-chip">Photoshop</span> <span class="tag-chip amber">Vanishing Point</span><br/>
+            Aplicar uma ou mais imagens em perspetiva usando o filtro <strong>Ponto de Fuga</strong> (ex.: revestimento de um prédio ou conjunto de caixas empilhadas com acabamento de sombra/profundidade).
+          </label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-11d" />
+          <label for="chk-11d">
+            <strong>Trabalho 4 — Fotocomposição Livre: Póster sobre IA</strong> <span class="tag-chip">Photoshop</span> <span class="tag-chip green">Tema: Inteligência Artificial</span><br/>
+            Criar um <strong>póster sobre Inteligência Artificial</strong> de raiz (imagens escolhidas por ti), combinando técnicas da aula (recortes, máscaras, modos de mistura, deformação, ajuste no Camera Raw e tipografia). Entregar em <code>.psd</code> + <code>.png/.jpg</code>.
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 12 -->
+    <section class="section-card" id="sec-12">
+      <div class="section-header">
+        <h2>12. Glossário PT-PT ↔ EN &amp; Atalhos Essenciais</h2>
+        <span class="timestamp">Referência Rápida</span>
+      </div>
+
+      <div class="filter-pills" id="glossaryFilters">
+        <button class="view-btn active" data-filter="all">Todos</button>
+        <button class="view-btn" data-filter="lrc">Lightroom Classic</button>
+        <button class="view-btn" data-filter="ps">Photoshop</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="glossaryTable">
+          <thead>
+            <tr>
+              <th>App</th>
+              <th>Português (PT-PT)</th>
+              <th>Inglês (Interface)</th>
+              <th>Atalho / Caminho</th>
+              <th>Função</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-app="lrc">
+              <td><span class="tag-chip">LrC</span></td>
+              <td>Biblioteca / Revelação</td>
+              <td><code>Library / Develop</code></td>
+              <td>Barra superior</td>
+              <td>Gerir/exportar catálogo e editar fotos de forma não destrutiva.</td>
+            </tr>
+            <tr data-app="lrc">
+              <td><span class="tag-chip">LrC</span></td>
+              <td>Pacote de Imagens / Galeria Clássica</td>
+              <td><code>Picture Package / Classic Gallery</code></td>
+              <td>Módulos Impressão / Web</td>
+              <td>Vários tamanhos na mesma folha; gerar site HTML (<code>index.html</code>).</td>
+            </tr>
+            <tr data-app="lrc">
+              <td><span class="tag-chip">LrC</span></td>
+              <td>Temperatura / Tonalidade <small style="color:var(--text-muted);">(Adobe PT: Colorido)</small></td>
+              <td><code>Temp / Tint</code></td>
+              <td>Revelação &gt; Básicos · <kbd>J</kbd> (Alertas)</td>
+              <td>Aquecer/arrefecer foto e equilibrar desvios verde/magenta.</td>
+            </tr>
+            <tr data-app="lrc">
+              <td><span class="tag-chip">LrC</span></td>
+              <td>Misturador de Cores (Matiz / Sat. / Lum.)</td>
+              <td><code>Color Mixer (Hue / Sat. / Lum.)</code></td>
+              <td>Revelação &gt; Misturador</td>
+              <td>Alterar globalmente o tom, intensidade ou brilho de uma cor.</td>
+            </tr>
+            <tr data-app="lrc">
+              <td><span class="tag-chip">LrC</span></td>
+              <td>Máscaras (Sujeito / Céu / Linear / Radial)</td>
+              <td><code>Masking (Subject / Sky / Gradients)</code></td>
+              <td>Revelação &gt; Máscaras</td>
+              <td>Edições localizadas sem alterar o resto da fotografia.</td>
+            </tr>
+            <tr data-app="lrc">
+              <td><span class="tag-chip">LrC</span></td>
+              <td>Transformar <small style="color:var(--text-muted);">(Guiado)</small> / Lente</td>
+              <td><code>Transform (Guided) / Lens Corrections / Lens Blur</code></td>
+              <td>Painel Revelação</td>
+              <td>Endireitar linhas, corrigir grande-angular e desfocar fundos.</td>
+            </tr>
+            <tr data-app="lrc">
+              <td><span class="tag-chip">LrC</span></td>
+              <td>Editar no Photoshop / Exportar</td>
+              <td><code>Edit In Photoshop / File &gt; Export</code></td>
+              <td><kbd>G</kbd> (Grelha) · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></td>
+              <td>Abrir cópia no Ps; gravar ficheiros finais (DNG/JPG).</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Transformação Livre</td>
+              <td><code>Free Transform</code></td>
+              <td><kbd>Ctrl</kbd>+<kbd>T</kbd></td>
+              <td>Redimensionar, rodar e aceder a Distorcer e Deformar.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Deformar / Distorcer</td>
+              <td><code>Warp / Distort</code></td>
+              <td><kbd>Ctrl</kbd>+<kbd>T</kbd> &rarr; Botão direito</td>
+              <td>Abaular portas/janelas ou moldar cordas em perspetiva.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Virar Horizontalmente</td>
+              <td><code>Flip Horizontal</code></td>
+              <td>Editar &gt; Transformação</td>
+              <td>Espelhar um elemento para inverter a sua direção.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Inverter Seleção / Preench. Generativo</td>
+              <td><code>Select &gt; Inverse / Generative Fill</code></td>
+              <td>Selecionar / Barra IA</td>
+              <td>Expandir fundos/cenários automaticamente (3 variações).</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Preench. Sensível ao Conteúdo <small style="color:var(--text-muted);">(Adobe PT: Reconhecimento de Conteúdo)</small></td>
+              <td><code>Content-Aware Fill</code></td>
+              <td>Editar &gt; Preenchimento...</td>
+              <td>Remover objetos e sombras preenchendo com textura vizinha.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Remover Fundo / Aplicar Máscara</td>
+              <td><code>Remove Background / Apply Layer Mask</code></td>
+              <td>Barra IA / Botão direito máscara</td>
+              <td>Recortar sujeitos e consolidar máscara antes de filtros.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Modo de Mistura: Ecrã <small style="color:var(--text-muted);">(Adobe PT: <strong>Divisão</strong>)</small> / Duplicar</td>
+              <td><code>Screen / Duplicate Layer</code></td>
+              <td>Painel Camadas / <kbd>Ctrl</kbd>+<kbd>J</kbd></td>
+              <td>Remover fundo preto (fumo) e aumentar densidade ou criar arrasto.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Desfoque de Movimento</td>
+              <td><code>Motion Blur</code></td>
+              <td>Filtro &gt; Desfoque</td>
+              <td>Criar sensação de movimento/velocidade nas cópias inferiores.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Ponto de Fuga</td>
+              <td><code>Vanishing Point</code></td>
+              <td>Filtro &gt; Ponto de Fuga (<kbd>C</kbd> + <kbd>Ctrl</kbd> arrastar 90º · <kbd>T</kbd>)</td>
+              <td>Grelha 3D para colar imagens em perspetiva (<kbd>Ctrl</kbd>+<kbd>A</kbd>/<kbd>C</kbd>/<kbd>V</kbd>).</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Filtro do Camera Raw</td>
+              <td><code>Camera Raw Filter</code></td>
+              <td>Filtro &gt; Filtro do Camera Raw</td>
+              <td>Ajustar cor, matiz e temperatura de uma camada isolada.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Laço / Poligonal / Conta-gotas / Degradê</td>
+              <td><code>Lasso / Eyedropper / Gradient</code></td>
+              <td><kbd>L</kbd> · <kbd>I</kbd> · <kbd>G</kbd></td>
+              <td>Seleções livres/retas, captar cor, fundos e sombras com opacidade.</td>
+            </tr>
+            <tr data-app="ps">
+              <td><span class="tag-chip amber">Ps</span></td>
+              <td>Guardar Como / Guardar uma Cópia</td>
+              <td><code>Save As (PSD) / Save a Copy (JPG/PNG)</code></td>
+              <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> · <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd></td>
+              <td>Guardar projeto editável com camadas (.psd) e exportar cópia plana (.jpg/.png).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- SECÇÃO 13 -->
+    <section class="section-card" id="sec-13">
+      <div class="section-header">
+        <h2>13. Revisão Técnica: Aula vs. Programa Real (Correções &amp; Boas Práticas)</h2>
+        <span class="timestamp tasks">Auditoria LrC &amp; Ps</span>
+      </div>
+
+      <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:14px;">
+        Este tutorial preserva integralmente tudo o que a professora ensinou nas transcrições da Aula 1 (Partes 1, 2 e 3). Abaixo encontras a <strong>revisão técnica</strong> dos pontos onde a explicação oral simplificou ou divergiu do comportamento real do <strong>Adobe Lightroom Classic</strong> e do <strong>Adobe Photoshop</strong>, para evitares bloqueios nos trabalhos práticos.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tema / Secção</th>
+              <th>O que foi dito na Aula (Transcrição)</th>
+              <th>Realidade no Programa (LrC / Ps)</th>
+              <th>O que fazer na prática</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sec. 1</strong><br/><span class="tag-chip">RAW</span></td>
+              <td><code>HEIC</code> (iPhone) listado junto com <code>CR2</code>, <code>NEF</code> e <code>ARW</code> como ficheiro RAW.</td>
+              <td><code>HEIC</code> é um formato <strong>comprimido</strong> (sucessor do JPG). O RAW da Apple chama-se <strong>Apple ProRAW</strong> e usa a extensão <code>.DNG</code>. Canon recente usa também <code>.CR3</code>.</td>
+              <td>Para editar com margem total de RAW no iPhone, ativar <em>ProRAW (.DNG)</em>; para câmara Canon moderna, procurar <code>.CR2</code> ou <code>.CR3</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Sec. 2, 6 &amp; 8</strong><br/><span class="tag-chip amber">Menus PT</span></td>
+              <td>Termos em PT-PT (<em>Ficheiro, Tonalidade, Ecrã, Apresentação</em>).</td>
+              <td>A Adobe Creative Cloud não tem tradução oficial PT-PT — a versão portuguesa instalada é <strong>PT-BR</strong> (ou <strong>Inglês</strong>).</td>
+              <td>Se usares Adobe em Português, procura: <strong>Arquivo</strong> (Ficheiro), <strong>Colorido</strong> (Tonalidade), <strong>Divisão</strong> (Ecrã / Screen) e <strong>Preenchimento com Reconhecimento de Conteúdo</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Sec. 3</strong><br/><span class="tag-chip">Offline</span></td>
+              <td>Podes continuar a editar fotos mesmo com o disco externo desligado.</td>
+              <td>Só funciona se tiveres criado <strong>Visualizações Inteligentes</strong> (<code>Smart Previews</code>). Sem elas, o módulo <em>Revelação</em> bloqueia a edição.</td>
+              <td>Marcar <em>Criar Visualizações Inteligentes</em> na janela de importação sempre que trabalhares com discos externos.</td>
+            </tr>
+            <tr>
+              <td><strong>Sec. 6</strong><br/><span class="tag-chip">Revelação</span></td>
+              <td>Contraste mais alto = imagem "dura/<em>flat</em>".</td>
+              <td>Em fotografia, <strong>flat (plana)</strong> significa <strong>contraste baixo</strong> (pouca diferença tonal). Contraste alto produz uma imagem <strong>dura/marcada</strong>.</td>
+              <td>Para aspeto suave/etéreo (ex.: noivas), <strong>reduzir</strong> o contraste; para imagem mais forte/marcada, <strong>aumentar</strong>. Usa <kbd>J</kbd> para ligar/desligar alertas de corte (Azul = esq./sombras; Vermelho = dir./realces).</td>
+            </tr>
+            <tr>
+              <td><strong>Sec. 7</strong><br/><span class="tag-chip">Exportar</span></td>
+              <td><code>DNG</code> descrito como "RAW simplificado" e exportação feita a partir da Biblioteca.</td>
+              <td><code>DNG</code> é o <strong>RAW universal sem perdas</strong> da Adobe (integra os ajustes XMP). <code>File &gt; Export</code> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>) funciona em qualquer módulo.</td>
+              <td>Ir à <em>Biblioteca</em> em vista de Grelha (<kbd>G</kbd>) continua a ser boa prática para verificar que <strong>todas</strong> as fotos estão selecionadas. Exporta em <strong>JPG</strong> para entrega final e <strong>DNG</strong> se quiseres manter RAW editável.</td>
+            </tr>
+            <tr>
+              <td><strong>Sec. 8 &amp; 9</strong><br/><span class="tag-chip amber">Photoshop</span></td>
+              <td>Alargar fundo com <code>Crop</code> + <code>Select &gt; Inverse</code> + <code>Generative Fill</code>; usar <code>Apply Layer Mask</code> antes de filtros e <code>Eraser</code> para apagar.</td>
+              <td>O método da aula funciona a 100%. No Photoshop atual existe ainda <strong>Expansão Generativa</strong> (<code>Generative Expand</code>) direta na <code>Crop Tool</code>, e converter em <strong>Objeto Inteligente</strong> (<code>Smart Object</code>) evita destruir a máscara.</td>
+              <td>Podes seguir exatamente os passos da aula (são simples e eficazes), mas para não perderes recorte caso precises de corrigir depois, prefere <strong>Máscara de Camada</strong> em vez de Borracha e <em>Objeto Inteligente</em> antes de filtros.</td>
+            </tr>
+            <tr>
+              <td><strong>Sec. 8 &amp; 11</strong><br/><span class="tag-chip amber">Guardar</span></td>
+              <td><em>Ficheiro &gt; Guardar Como</em> (<code>Save As</code>) para PSD e para JPG/PNG.</td>
+              <td>No Photoshop moderno, quando o documento tem camadas, <code>Save As</code> mostra apenas formatos com camadas (ex.: <code>.PSD</code>) e oculta <code>.JPG</code>.</td>
+              <td>Usa <code>Save As</code> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) para o <strong>.PSD</strong> e <strong>Guardar uma Cópia</strong> (<code>Save a Copy</code>, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd>) ou <em>Exportar Como</em> para gravar <strong>.JPG / .PNG</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Sec. 10</strong><br/><span class="tag-chip red">Crítico</span></td>
+              <td>No <em>Ponto de Fuga</em>, premir <kbd>C</kbd> e arrastar a aresta para criar planos adjacentes a 90º.</td>
+              <td>A tecla <kbd>C</kbd> ativa <em>Criar Plano</em> (para o 1.º plano), mas arrastar a aresta sozinha <strong>apenas estica o mesmo plano</strong>. Para dobrar a 90º é obrigatório manter <kbd>Ctrl</kbd> (Win) / <kbd>Cmd</kbd> (Mac) premido ao arrastar!</td>
+              <td>Desenha a 1.ª face com <kbd>C</kbd> → segura <kbd>Ctrl</kbd> e puxa o ponto central da aresta lateral/superior para criar a esquina 3D a 90º (usa <kbd>Alt</kbd> + arrastar para ajustar ângulos fora de 90º).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="compare-grid" style="margin-top:16px;">
+        <div class="compare-col">
+          <h4>Armadilhas Frequentes Destacadas na Aula</h4>
+          <ul style="padding-left:18px; font-size:0.88rem; color:var(--text-main);">
+            <li>Esquecer <strong>Aplicar Máscara de Camada</strong> (ou <em>Objeto Inteligente</em>) antes de usar Camera Raw / Ponto de Fuga.</li>
+            <li>Aplicar <strong>Degradê</strong> ou <strong>Ponto de Fuga</strong> diretamente sobre a foto em vez de criar uma <em>nova camada vazia</em> por cima.</li>
+            <li>Deixar camadas sem nome (<code>Layer 1, Layer 2...</code>) em montagens com 5 a 10+ elementos.</li>
+            <li>Fechar o Lightroom sem fazer <strong>Exportar</strong> (os ficheiros originais na pasta ficam sem edições).</li>
+            <li>Usar imagens de <strong>resolução baixa</strong>: ficam pixelizadas ao aplicar <em>Deformar (Warp)</em> ou <em>Ponto de Fuga</em>.</li>
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h4>Boas Práticas da Aula para 20/20 nos Trabalhos</h4>
+          <ul style="padding-left:18px; font-size:0.88rem; color:var(--text-main);">
+            <li><strong>Modos de Mistura:</strong> <em>Ecrã / Divisão</em> (<code>Screen</code>) remove fundo preto (fumo/luz); <em>Multiplicar</em> (<code>Multiply</code>) remove fundo branco (sombras/traço preto).</li>
+            <li><strong>Content-Aware Fill em 2 fases:</strong> remover primeiro o objeto e depois a sombra em seleções separadas.</li>
+            <li><strong>Editar sempre cópias:</strong> na ponte LrC → Ps nunca sobrescrever o original.</li>
+            <li><strong>Entregar 2 formatos no Ps:</strong> <code>.psd</code> (camadas intactas) + <code>.png/.jpg</code>.</li>
+            <li><strong>Coesão visual:</strong> acertar temperatura e cor de cada elemento no <em>Camera Raw</em> para a montagem não parecer "colada".</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="no-results" id="noResults">
+      Nenhum tópico encontrado para a tua pesquisa.
+    </div>
+
+  </main>
+
+  <!-- Lightbox com Zoom Interativo e Toggle PT-PT / EN -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-header">
+      <span class="lb-title" id="lbTitle">Pré-visualização</span>
+      <div class="lb-controls">
+        <div class="inline-lang-toggle" style="margin-right:6px;">
+          <button type="button" class="inline-lang-btn active" data-lang="pt">PT-PT</button>
+          <button type="button" class="inline-lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="lb-btn" data-zoom="1">100%</button>
+        <button class="lb-btn" data-zoom="1.5">150%</button>
+        <button class="lb-btn" data-zoom="2.2">220%</button>
+        <button class="lb-btn lb-close" id="lbClose">Fechar (ESC)</button>
+      </div>
+    </div>
+    <div class="lb-viewport" id="lbViewport">
+      <img id="lbImg" alt="Imagem ampliada" />
+    </div>
+  </div>
+
+  <script>
+    const IMAGES = {"pt": {"s1_full": "img/pt_s1_full.webp", "s1_lrc": "img/pt_s1_lrc.webp", "s1_acr": "img/pt_s1_acr.webp", "s2_full": "img/pt_s2_full.webp", "s2_topbar": "img/pt_s2_topbar.webp", "s2_cat": "img/pt_s2_cat.webp", "s3_full": "img/pt_s3_full.webp", "s3_create": "img/pt_s3_create.webp", "s3_drag": "img/pt_s3_drag.webp", "s4_full": "img/pt_s4_full.webp", "s4_hist": "img/pt_s4_hist.webp", "s4_meta": "img/pt_s4_meta.webp", "s5_full": "img/pt_s5_full.webp", "s5_book": "img/pt_s5_book.webp", "s5_slide": "img/pt_s5_slide.webp", "s6_full": "img/pt_s6_full.webp", "s6_basic": "img/pt_s6_basic.webp", "s6_color": "img/pt_s6_color.webp", "s7_full": "img/pt_s7_full.webp", "s7_bridge": "img/pt_s7_bridge.webp", "s7_export": "img/pt_s7_export.webp", "s8_full": "img/pt_s8_full.webp", "s8_layers": "img/pt_s8_layers.webp", "s8_warp": "img/pt_s8_warp.webp", "s9_full": "img/pt_s9_full.webp", "s9_layers": "img/pt_s9_layers.webp", "s9_blur": "img/pt_s9_blur.webp", "s10_full": "img/pt_s10_full.webp", "s10_grid": "img/pt_s10_grid.webp", "s10_legend": "img/pt_s10_legend.webp"}, "en": {"s1_full": "img/en_s1_full.webp", "s1_lrc": "img/en_s1_lrc.webp", "s1_acr": "img/en_s1_acr.webp", "s2_full": "img/en_s2_full.webp", "s2_topbar": "img/en_s2_topbar.webp", "s2_cat": "img/en_s2_cat.webp", "s3_full": "img/en_s3_full.webp", "s3_create": "img/en_s3_create.webp", "s3_drag": "img/en_s3_drag.webp", "s4_full": "img/en_s4_full.webp", "s4_hist": "img/en_s4_hist.webp", "s4_meta": "img/en_s4_meta.webp", "s5_full": "img/en_s5_full.webp", "s5_book": "img/en_s5_book.webp", "s5_slide": "img/en_s5_slide.webp", "s6_full": "img/en_s6_full.webp", "s6_basic": "img/en_s6_basic.webp", "s6_color": "img/en_s6_color.webp", "s7_full": "img/en_s7_full.webp", "s7_bridge": "img/en_s7_bridge.webp", "s7_export": "img/en_s7_export.webp", "s8_full": "img/en_s8_full.webp", "s8_layers": "img/en_s8_layers.webp", "s8_warp": "img/en_s8_warp.webp", "s9_full": "img/en_s9_full.webp", "s9_layers": "img/en_s9_layers.webp", "s9_blur": "img/en_s9_blur.webp", "s10_full": "img/en_s10_full.webp", "s10_grid": "img/en_s10_grid.webp", "s10_legend": "img/en_s10_legend.webp"}};
+    let currentLang = 'pt';
+    let activeLightboxKey = null;
+
+    try {
+      const savedLang = localStorage.getItem('lrc_img_lang');
+      if (savedLang === 'pt' || savedLang === 'en') currentLang = savedLang;
+    } catch (e) {}
+
+    function setImageLanguage(lang) {
+      currentLang = lang;
+      try { localStorage.setItem('lrc_img_lang', lang); } catch (e) {}
+
+      document.querySelectorAll('.global-lang-btn, .inline-lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll('.viewer-box').forEach(box => {
+        const key = box.dataset.currentKey;
+        const img = box.querySelector('.viewer-stage img');
+        if (key && IMAGES[lang][key]) {
+          img.src = IMAGES[lang][key];
+        }
+      });
+
+      if (activeLightboxKey && IMAGES[lang][activeLightboxKey]) {
+        lbImg.src = IMAGES[lang][activeLightboxKey];
+      }
+    }
+
+    document.querySelectorAll('.global-lang-btn, .inline-lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setImageLanguage(btn.dataset.lang));
+    });
+
+    // 1. Progresso & localStorage
+    const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter(c => c.checked).length;
+      const pct = Math.round((checked / total) * 100);
+      progressFill.style.width = pct + '%';
+      progressText.textContent = pct + '%';
+    }
+
+    checkboxes.forEach(chk => {
+      try {
+        if (localStorage.getItem('lrc_tut_' + chk.id) === 'true') chk.checked = true;
+      } catch (e) {}
+      chk.addEventListener('change', () => {
+        try { localStorage.setItem('lrc_tut_' + chk.id, chk.checked); } catch (e) {}
+        updateProgress();
+      });
+    });
+    updateProgress();
+
+    document.getElementById('resetProgress').addEventListener('click', () => {
+      checkboxes.forEach(chk => {
+        chk.checked = false;
+        try { localStorage.removeItem('lrc_tut_' + chk.id); } catch (e) {}
+      });
+      updateProgress();
+    });
+
+    // 2. Abas de comparação
+    document.querySelectorAll('.tabs').forEach(group => {
+      const buttons = group.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => {
+            b.classList.remove('active');
+            document.getElementById(b.dataset.target).classList.remove('active');
+          });
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.target).classList.add('active');
+        });
+      });
+    });
+
+    // 3. Explorador dos 7 Módulos
+    const pills = document.querySelectorAll('#modulePills .module-pill');
+    const detail = document.getElementById('moduleDetail');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        detail.innerHTML = pill.dataset.desc;
+      });
+    });
+
+
+    // 3b. Explorador Modos de Mistura & Máscaras (Secção 9)
+    const blendPills = document.querySelectorAll('#blendPills .module-pill');
+    const blendDetail = document.getElementById('blendDetail');
+    if (blendPills.length && blendDetail) {
+      blendPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          blendPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          blendDetail.innerHTML = pill.dataset.desc;
+        });
+      });
+    }
+
+    // 3c. Filtros do Glossário (Secção 12)
+    const gFilters = document.querySelectorAll('#glossaryFilters .view-btn');
+    const gRows = document.querySelectorAll('#glossaryTable tbody tr');
+    gFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        gFilters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        gRows.forEach(r => {
+          r.style.display = (f === 'all' || r.dataset.app === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // 4. Pesquisa instantânea
+    const searchInput = document.getElementById('searchInput');
+    const sections = document.querySelectorAll('.section-card');
+    const noResults = document.getElementById('noResults');
+    searchInput.addEventListener('input', e => {
+      const term = e.target.value.trim().toLowerCase();
+      let visibleCount = 0;
+      sections.forEach(sec => {
+        const match = sec.textContent.toLowerCase().includes(term);
+        const hide = term !== '' && !match;
+        sec.classList.toggle('hidden-by-search', hide);
+        if (!hide) visibleCount++;
+      });
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+
+    // 5. Visualizador com Zoom nos Menus + Lightbox interativo
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbViewport = document.getElementById('lbViewport');
+    const lbZoomBtns = document.querySelectorAll('.lb-btn[data-zoom]');
+
+    let zoomScale = 1, panX = 0, panY = 0, isDragging = false, startX = 0, startY = 0;
+
+    function applyTransform() {
+      lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+      lbZoomBtns.forEach(b => b.classList.toggle('active', parseFloat(b.dataset.zoom) === zoomScale));
+    }
+
+    function openLightbox(key, title) {
+      activeLightboxKey = key;
+      lbImg.src = IMAGES[currentLang][key];
+      lbTitle.textContent = title;
+      zoomScale = 1; panX = 0; panY = 0;
+      applyTransform();
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      activeLightboxKey = null;
+    }
+
+    document.querySelectorAll('.viewer-box').forEach(box => {
+      const img = box.querySelector('.viewer-stage img');
+      const capText = box.querySelector('.cap-text');
+      const btns = box.querySelectorAll('.view-btn');
+      const expandBtn = box.querySelector('.btn-expand');
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          box.dataset.currentKey = btn.dataset.key;
+          img.src = IMAGES[currentLang][btn.dataset.key];
+          capText.textContent = btn.dataset.cap;
+        });
+      });
+
+      img.addEventListener('click', () => openLightbox(box.dataset.currentKey, capText.textContent));
+      expandBtn.addEventListener('click', () => openLightbox(box.dataset.currentKey, capText.textContent));
+    });
+
+    lbZoomBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        zoomScale = parseFloat(btn.dataset.zoom);
+        if (zoomScale === 1) { panX = 0; panY = 0; }
+        applyTransform();
+      });
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    lbViewport.addEventListener('mousedown', e => {
+      if (zoomScale <= 1) return;
+      isDragging = true;
+      startX = e.clientX - panX;
+      startY = e.clientY - panY;
+      lbViewport.classList.add('dragging');
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      lbViewport.classList.remove('dragging');
+    });
+
+    lbViewport.addEventListener('wheel', e => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      zoomScale = Math.min(3, Math.max(1, +(zoomScale + delta).toFixed(2)));
+      if (zoomScale === 1) { panX = 0; panY = 0; }
+      applyTransform();
+    }, { passive: false });
+
+    // Tema Dark / Light com persistência
+    let currentTheme = 'dark';
+    try {
+      const savedTheme = localStorage.getItem('lrc_theme');
+      if (savedTheme === 'dark' || savedTheme === 'light') currentTheme = savedTheme;
+    } catch (e) {}
+
+    function setTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('lrc_theme', theme); } catch (e) {}
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.theme === theme);
+      });
+    }
+
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTheme(btn.dataset.theme));
+    });
+    setTheme(currentTheme);
+
+    // Destaque da secção e categoria ativa no menu lateral
+    const subLinks = document.querySelectorAll('nav ul a');
+    const catLinks = document.querySelectorAll('nav .nav-cat-link');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          subLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+          catLinks.forEach(c => {
+            const list = (c.dataset.sections || '').split(',');
+            c.classList.toggle('active', list.includes(id));
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+
+    // Menu colapsável para contentores mais estreitos no Google Sites
+    const toggleMenuBtn = document.getElementById('toggleMenuBtn');
+    const sidebarEl = document.querySelector('aside');
+    if (toggleMenuBtn && sidebarEl) {
+      toggleMenuBtn.addEventListener('click', () => {
+        sidebarEl.classList.toggle('open');
+        toggleMenuBtn.textContent = sidebarEl.classList.contains('open') ? '✕ Fechar Menu' : '☰ Menu & Filtros';
+      });
+      sidebarEl.querySelectorAll('nav a').forEach(a => {
+        a.addEventListener('click', () => {
+          if (window.innerWidth <= 960) {
+            sidebarEl.classList.remove('open');
+            toggleMenuBtn.textContent = '☰ Menu & Filtros';
+          }
+        });
+      });
+    }
+
+    // Aplicar idioma guardado ao arrancar
+    setImageLanguage(currentLang);
+  </script>
+</body>
+</html>
